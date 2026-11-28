@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncharted dinners</title>
+<meta name="description" content="Uncharted is a dinner series about the hardest problems facing Canadian clinics, and how AI can help solve them. Two hours, one table, no podiums. Hosted by Agentic Healthcare.">
+<link rel="canonical" href="https://uncharteddinners.ca/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uncharted">
+<meta property="og:title" content="Uncharted: dinners for the people putting AI to work in Canada's clinics">
+<meta property="og:description" content="Two hours, one table, no podiums. Inaugural event: Fixing referrals.">
+<meta property="og:url" content="https://uncharteddinners.ca/">
+<meta property="og:image" content="https://uncharteddinners.ca/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF7F3">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE  warm, confident, unhurried: an invitation from a small press, not a conference.
+   IDEA   a riso-printed dinner menu: two inks (Ember, Char) on Bone paper, halftone everywhere.
+   PICTURE the table itself, printed as a two-ink halftone; the Reader as a book you can turn.
+   COLOUR Bone ground, Char ink, Ember as the one loud field; night is Char ground with Bone ink.
+   TYPE   Instrument Serif for anything with a title's job, Inter to read, JetBrains Mono labels (brand). */
+:root{color-scheme:light dark;
+ --paper:light-dark(#FAF7F3,#140B07);--card:light-dark(#FFFFFF,#1E1410);--soft:light-dark(#F3EDE6,#241913);
+ --ink:light-dark(#140B07,#FAF7F3);--body:light-dark(#2B211C,#E6DED5);--muted:light-dark(#5A504A,#B5AAA2);
+ --line:light-dark(#E6DED5,#33261F);--line2:light-dark(#D4C8BC,#5A4639);--deep:light-dark(#A83200,#FF8A4C);
+ --cream:light-dark(#FFF2D9,#2E2414);--apricot:light-dark(#FFE4D4,#3A1E10);
+ --ember:#FF4F00;--char:#140B07;--bone:#FAF7F3;
+ --serif:'Instrument Serif',Georgia,serif;--sans:Inter,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.65 var(--sans);font-feature-settings:"cv05","cv08","cv11","ss03";overflow-x:clip}
+a{color:var(--deep)}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.lab{font:500 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kick{font:500 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--deep);margin:0 0 16px}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h2{font:400 clamp(40px,5vw,64px)/1.02 var(--serif);color:var(--ink)}
+.sec{padding-top:clamp(88px,11vw,140px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.b-ink{background:var(--char);color:var(--bone)}.b-ink:hover{background:var(--ember);color:var(--char)}
+.b-ember{background:var(--ember);color:var(--char)}.b-ember:hover{background:var(--char);color:var(--bone)}
+.b-line{border-color:currentColor;color:var(--ink)}.b-line:hover{background:var(--ink);color:var(--paper)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;min-height:68px}
+.nav nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font:500 15px var(--sans)}
+.nav nav a{text-decoration:none}.nav nav a:not(.btn){color:var(--char)}
+.nav .btn{min-height:38px;padding:0 16px;font-size:14px}
+.wm{height:22px;width:auto}.wm-d{display:none}
+.nav.solid{background:var(--paper);border-color:var(--line)}
+.nav.solid nav a:not(.btn){color:var(--ink)}
+:root[data-theme=dark] .nav.solid .wm-l{display:none}:root[data-theme=dark] .nav.solid .wm-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nav.solid .wm-l{display:none}:root:not([data-theme=light]) .nav.solid .wm-d{display:block}}
+@media (max-width:640px){.nav .hide-s{display:none}}
+
+/* hero */
+.hero{position:relative;height:max(680px,min(100svh,1000px));overflow:hidden;background:var(--bone);color:var(--char)}
+.hero>img{position:absolute;inset:-4% 0 auto;width:100%;height:108%;object-fit:cover;object-position:50% 55%;will-change:transform}
+@media (max-width:760px){.hero>img{object-position:22% 50%}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,243,.92) 0,rgba(250,247,243,0) 130px),radial-gradient(ellipse 66% 64% at 16% 26%,rgba(250,247,243,.96) 0%,rgba(250,247,243,.9) 42%,rgba(250,247,243,.55) 68%,rgba(250,247,243,0) 100%),linear-gradient(180deg,rgba(250,247,243,0) 78%,rgba(250,247,243,.35) 100%)}
+@media (max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(250,247,243,.97) 0,rgba(250,247,243,.93) 52%,rgba(250,247,243,.25) 74%,rgba(250,247,243,.5) 100%)}}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:120px;padding-bottom:clamp(28px,5vw,56px)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.credit{display:inline-flex;align-items:center;gap:10px;margin:0;background:rgba(250,247,243,.94);color:var(--char);border:1px solid rgba(20,11,7,.35);padding:9px 14px 8px 11px;font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.credit img{width:16px;height:16px}
+a.credit{text-decoration:none;transition:border-color .2s,background .2s}
+a.credit:hover{border-color:var(--char);background:var(--bone)}
+a.credit span{font-family:var(--sans);font-weight:600;color:var(--ember)}
+.hero h1{max-width:5em;font:400 clamp(84px,15vw,250px)/.84 var(--serif);letter-spacing:-.025em;color:var(--char);text-shadow:.022em .02em 0 rgba(255,79,0,.92),0 0 60px rgba(250,247,243,.85)}
+.hero .tag{max-width:17em;margin:30px 0 0;font:500 clamp(24px,2.7vw,40px)/1.22 var(--sans);letter-spacing:-.018em;color:var(--char);text-shadow:0 0 22px rgba(250,247,243,1),0 0 8px rgba(250,247,243,1),0 0 2px rgba(250,247,243,1)}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 16px;margin-top:40px}
+.hero .cta .btn{min-height:68px;padding:0 38px;font-size:20px;font-weight:600;box-shadow:5px 5px 0 var(--ember)}
+.hero .cta .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ember)}
+.hero .next{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:68px;padding:0 20px;background:var(--bone);border:1.5px solid var(--char);color:var(--char);text-align:left;cursor:pointer;font:inherit}
+.hero .next .k{font:600 12px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
+.hero .next .t{font:400 26px/1.05 var(--serif);color:var(--char)}
+.hero .next:hover{background:#fff}
+/* invite popup */
+.invite{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border:1.5px solid var(--char);background:var(--bone);color:var(--char);box-shadow:10px 10px 0 var(--ember);overflow:auto}
+.invite::backdrop{background:rgba(20,11,7,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.invite[open]{animation:inv .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes inv{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
+.invite .in{position:relative;padding:30px 30px 28px;outline:none}
+.invite .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font:400 26px/1 var(--sans);color:var(--char);cursor:pointer}
+.invite .x:hover{background:var(--apricot,#FFE4D4)}
+.invite h3{font:400 44px/1 var(--serif);margin:10px 0 10px}
+.invite .q{margin:0 0 20px;font-size:17px;line-height:1.5;color:#3B302A}
+.invite dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 24px;padding:16px 0;border-block:1px solid var(--line)}
+.invite dt{font:500 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.invite dd{margin:0;font-size:15px;color:var(--char)}
+.invite .fine{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+button.btn{cursor:pointer}
+@media (max-width:760px){.credit{font-size:10.5px;letter-spacing:.1em;padding:8px 11px 7px 9px}.credit img{width:14px;height:14px}.hero .tag{font-size:23px}.hero .cta{flex-direction:column;align-items:flex-start}.hero .cta .btn{min-height:58px;font-size:18px;padding:0 30px}.hero .next{min-height:60px}.hero .next .t{font-size:23px}.invite h3{font-size:38px}.invite .in{padding:26px 22px 22px}}
+
+/* marquee */
+.band{background:var(--char);color:var(--ember);overflow:hidden;border-block:1px solid var(--char)}
+.track{display:flex;width:max-content;animation:run 42s linear infinite}
+.track span{display:flex;align-items:center;gap:36px;padding:20px 18px 20px;font:italic 400 clamp(34px,4.4vw,58px)/1 var(--serif);white-space:nowrap}
+.track i{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--bone)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* idea */
+.split{display:flex;flex-wrap:wrap;gap:40px 72px}
+.split>*{flex:1 1 380px}
+.split p{margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:64px;border-top:1px solid var(--ink)}
+.stats div{padding:24px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font:400 clamp(46px,5vw,64px)/1 var(--serif);color:var(--ink);font-weight:400}
+.stats b.e{color:var(--ember)}
+
+/* menu */
+.menu{max-width:640px;margin:48px auto 0;background:var(--cream);color:var(--ink);padding:clamp(28px,5vw,56px);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-10px;text-align:center}
+.menu h3{font:italic 400 52px/1 var(--serif)}
+.menu ol{list-style:none;margin:28px 0 0;padding:0;text-align:left}
+.menu li{padding:16px 0;border-top:1px solid var(--line2)}
+.menu li a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.menu .row{display:flex;align-items:baseline;gap:10px}
+.menu .row b{font:400 26px/1.2 var(--serif);font-weight:400}
+.menu .row em{flex:1;border-bottom:1.5px dotted var(--line2);transform:translateY(-6px)}
+.menu .row span{font:500 12px var(--mono);letter-spacing:.1em;color:var(--deep);white-space:nowrap}
+.menu li p{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--body)}
+.menu .fine{margin-top:24px;font:italic 400 19px var(--serif);color:var(--muted)}
+
+/* rules */
+.dark{margin-top:clamp(88px,11vw,140px);padding:clamp(72px,9vw,112px) 0;background:var(--char);color:#E6DED5}
+:root[data-theme=dark] .dark{background:#0C0604}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dark{background:#0C0604}}
+.dark h2{color:var(--bone)}.dark .kick{color:#FF8A4C}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:0 56px;margin-top:48px;border-top:1px solid #5A4639}
+.rules div{padding:26px 0;border-bottom:1px solid #33261F}
+.rules b{display:block;font:italic 400 48px/1 var(--serif);color:var(--ember);font-weight:400}
+.rules h3{font:400 28px/1.15 var(--serif);color:var(--bone);margin:12px 0 6px}
+.rules p{margin:0;font-size:15px;line-height:1.6;color:#B5AAA2}
+
+/* season */
+.season{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
+.season li{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 12px;border-bottom:1px solid var(--line);isolation:isolate}
+.season li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.season li:hover::before{transform:scaleX(1)}
+.season li:hover,.season li:hover *{color:var(--char)!important}
+.season li:hover .b-line{border-color:var(--char)}
+.season .num{flex:0 0 76px;font:italic 400 60px/.9 var(--serif);color:var(--muted)}
+.season li:first-child .num{color:var(--ember)}
+.season .what{flex:1 1 360px}
+.season h3{font:400 34px/1.1 var(--serif);color:var(--ink);margin:0 0 4px}
+.season .q{margin:0;font-size:16px;line-height:1.5}
+.season .when{flex:0 1 210px;font-size:15px}
+.season .when b{display:block;font:500 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+
+/* table + reader */
+.roles{list-style:none;margin:28px 0 32px;padding:0;border-top:1px solid var(--line)}
+.roles li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.reader{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;padding:clamp(28px,5vw,56px);background:var(--cream)}
+.reader .txt{flex:1 1 280px}
+.reader h3{font:400 40px/1.05 var(--serif);color:var(--ink);margin:6px 0 12px}
+.reader p{margin:0 0 12px;font-size:16px}
+.book{position:relative;flex:0 1 320px;margin:0 auto;perspective:1600px;padding:28px 40px 64px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.book.drag{cursor:grabbing}
+.b3{--t:20px;position:relative;width:min(232px,58vw);aspect-ratio:5.5/8.5;margin:0 auto;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(32deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.book.drag .b3,.book.hov .b3{transition:transform .14s linear}
+.b3>div{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b3 .f,.b3 .k{inset:0;border-radius:0 3px 3px 0;overflow:hidden}
+.b3 .f{transform:translateZ(calc(var(--t)/2));background:url(cover.jpg) center/100% 100%}
+.b3 .k{transform:rotateY(180deg) translateZ(calc(var(--t)/2));background:url(back.jpg) center/100% 100%;border-radius:3px 0 0 3px}
+.b3 .f::after,.b3 .k::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,11,7,.22) 0,rgba(20,11,7,.05) 2.2%,rgba(255,255,255,.35) 3.2%,rgba(255,255,255,0) 6%),linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 46%,rgba(255,255,255,0) 62%)}
+.b3 .k::after{transform:scaleX(-1)}
+.b3 .s{top:0;bottom:0;left:0;width:var(--t);transform-origin:left center;transform:translateZ(calc(var(--t)/-2)) rotateY(-90deg);background:linear-gradient(90deg,#0c0604,#241612 45%,#140B07);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 10px;box-sizing:border-box}
+.b3 .s span{writing-mode:vertical-rl;font:400 13px/1 var(--serif);color:var(--bone);letter-spacing:.02em;white-space:nowrap}
+.b3 .s i{writing-mode:vertical-rl;font:700 6.5px/1 var(--mono);letter-spacing:.16em;color:#FF8A4C;font-style:normal;text-transform:uppercase}
+.b3 .s img{width:11px;height:11px}
+.b3 .e{top:3px;bottom:3px;right:0;width:calc(var(--t) - 2px);transform-origin:right center;transform:translateZ(calc(var(--t)/-2 + 1px)) rotateY(90deg);background:repeating-linear-gradient(90deg,#e6ded3 0 1px,#fffdf9 1px 2.4px)}
+.b3 .tp{left:2px;right:3px;top:0;height:calc(var(--t) - 2px);transform-origin:center top;transform:translateY(3px) translateZ(calc(var(--t)/-2 + 1px)) rotateX(90deg);background:repeating-linear-gradient(180deg,#e6ded3 0 1px,#fffdf9 1px 2.4px)}
+.b3 .bt{left:2px;right:3px;bottom:0;height:calc(var(--t) - 2px);transform-origin:center bottom;transform:translateY(-3px) translateZ(calc(var(--t)/-2 + 1px)) rotateX(-90deg);background:repeating-linear-gradient(180deg,#e6ded3 0 1px,#fffdf9 1px 2.4px)}
+.book .sh{position:absolute;left:14%;right:8%;bottom:34px;height:22px;border-radius:50%;background:rgba(20,11,7,.32);filter:blur(14px);pointer-events:none}
+@media (hover:none){.hint-hover{display:none}}
+
+/* join */
+.join{position:relative;overflow:hidden;margin-top:clamp(88px,11vw,140px);background:var(--ember);color:var(--char);padding:clamp(80px,10vw,128px) 0}
+.join h2{font-size:clamp(68px,10vw,152px);line-height:.9;color:var(--char)}
+.join .kick{color:var(--char)}
+.join p{max-width:30em;margin:28px 0 0;font-size:19px;line-height:1.5}
+.join .x{position:absolute;right:-90px;top:50%;width:min(560px,70vw);translate:0 -50%;mix-blend-mode:multiply;opacity:.9;animation:spin 90s linear infinite}
+.ring{position:absolute;border:1px solid var(--char);border-radius:50%;pointer-events:none}
+.join .wrap{position:relative;z-index:2}
+@media (max-width:760px){.join .x{top:auto;bottom:-70px;translate:none;right:-70px;width:64vw;opacity:.35}.join .ring{opacity:.35}}
+.join .b-line{color:var(--char)}
+.join .b-line:hover{background:var(--char);color:var(--bone)}
+.note{display:none;margin-top:14px;font-size:15px}
+.note.on{display:block}
+@keyframes spin{to{rotate:360deg}}
+
+/* host + foot */
+.host{display:flex;flex-wrap:wrap;gap:24px 64px;padding-top:88px}
+.host>div:first-child{flex:1 1 240px}.host>div:last-child{flex:2 1 460px}
+.host h2{font-size:40px}
+.disc{margin:16px 0 0;padding:16px 20px;background:var(--apricot);font-size:15px;line-height:1.6}
+footer{margin-top:104px;background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-between;padding-top:64px;padding-bottom:48px}
+footer h2{font-size:36px;margin-bottom:8px}
+footer nav{display:flex;flex-direction:column;gap:8px}
+footer nav a{color:var(--body);text-decoration:none}footer nav a:hover{color:var(--ink)}
+.base{border-top:1px solid var(--line)}
+footer .wrap.base{padding-top:20px;padding-bottom:40px}
+
+/* ---- readability pass: larger body type, stronger contrast, calmer rhythm ---- */
+body{font-size:19px;line-height:1.62}
+.lab{font-size:12.5px;font-weight:600;letter-spacing:.13em}
+.kick{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.16em;margin:0 0 22px}
+.kick::before{content:"";width:32px;height:2px;background:currentColor;flex:none}
+div[style*="text-align:center"]>.kick{justify-content:center}
+div[style*="text-align:center"]>.kick::after{content:"";width:32px;height:2px;background:currentColor;flex:none}
+h2{font-size:clamp(44px,5.4vw,74px);line-height:1}
+.btn{min-height:54px;padding:0 28px;font-size:16.5px}
+.sec{padding-top:clamp(96px,12vw,160px)}
+/* idea */
+.split p:not(.kick):not(.lab):not(.aside):not(.hint):not(.lede){max-width:34em;margin:0 0 22px;font-size:20px;line-height:1.6;color:var(--body)}
+.split p.lede:not(.kick){font:400 clamp(26px,2.4vw,32px)/1.28 var(--serif);color:var(--ink);margin-bottom:26px}
+.stats{margin-top:80px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stats div{padding:28px 0 26px}
+.stats div{padding-right:20px}
+.stats b{font-size:clamp(50px,4.6vw,66px);margin-bottom:8px;white-space:nowrap}
+/* evening menu */
+.menu{max-width:740px;margin-top:56px}
+.menu h3{font-size:60px}
+.menu li{padding:22px 0}
+.menu .row b{font-size:31px}
+.menu .row span{font-size:14.5px;font-weight:600}
+.menu li p{font-size:18px;line-height:1.55;margin-top:6px}
+.menu .fine{font-size:22px}
+/* rules */
+.rules{gap:0 72px;margin-top:56px}
+.rules div{padding:32px 0}
+.rules b{font-size:58px}
+.rules h3{font-size:36px;margin:14px 0 8px}
+.rules p{font-size:19px;line-height:1.55;color:#D6CDC5}
+/* season */
+.aside{flex:0 1 360px;margin:0;font-size:19px;line-height:1.55;color:var(--body)}
+.season{margin-top:48px}
+.season li{padding:34px 14px;gap:14px 40px}
+.season .num{flex-basis:86px;font-size:68px}
+.season h3{font-size:42px;margin-bottom:6px}
+.season .q{font-size:20px;line-height:1.45;color:var(--body)}
+.season .what .lab{display:block;margin-top:12px!important}
+.season .when{font-size:18px}
+.season .when b{font-size:12.5px;font-weight:600}
+.season li.tbd .num,.season li.tbd h3{color:var(--muted)}
+.season li.tbd .q{color:var(--muted)}
+.season li.tbd h3::after{content:"...";display:inline-block;overflow:hidden;width:0;vertical-align:bottom;animation:dots 1.8s steps(4) infinite}
+@keyframes dots{to{width:1.2em}}
+/* at the table + reader */
+.roles{margin:34px 0 28px}
+.roles li{padding:17px 0;font-size:20px}
+.reader h3{font-size:48px;margin:10px 0 16px}
+.reader p:not(.lab):not(.hint){font-size:19px;line-height:1.6}
+.reader .hint{font-size:15.5px;color:var(--muted)}
+/* join, host, footer */
+.join p{font-size:22px;line-height:1.5;max-width:28em}
+.host{padding-top:110px;align-items:baseline}
+.host h2{font-size:52px}
+.host p:not(.kick){font-size:21px;line-height:1.55;color:var(--body)}
+footer h2{font-size:44px;margin-bottom:12px}
+footer .sub{margin:0 0 24px;font-size:19px;color:var(--body)}
+footer nav{gap:12px}
+footer nav a{font-size:19px}
+@media (max-width:760px){
+  body{font-size:17.5px}
+  .split p:not(.kick):not(.lab):not(.aside):not(.hint):not(.lede){font-size:18.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .split p.lede:not(.kick){font-size:25px}
+  .menu .row b{font-size:26px}.menu li p{font-size:17px}.menu h3{font-size:50px}
+  .rules h3{font-size:31px}.rules p{font-size:17.5px}
+  .aside{font-size:17.5px}
+  .season h3{font-size:34px}.season .q{font-size:18px}.season .num{font-size:56px;flex-basis:100%}
+  .roles li{font-size:18px}
+  .reader h3{font-size:40px}.reader p:not(.lab):not(.hint){font-size:17.5px}
+  .join p{font-size:19.5px}
+  .host h2{font-size:42px}.host p:not(.kick){font-size:19px}
+  footer h2{font-size:36px}
+}
+
+/* motion */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#top" aria-label="Agentic Healthcare home"><img class="wm wm-l" src="wordmark-on-light.svg" alt="Agentic Healthcare"><img class="wm wm-d" src="wordmark-on-dark.svg" alt=""></a>
+  <nav aria-label="Main">
+    <a class="hide-s" href="#season">Dinners</a>
+    <a class="hide-s" href="https://agentichealthcare.substack.com/p/the-front-desk-dr-kyle-fortinsky">The Front Desk</a>
+    <a class="hide-s" href="https://agentichealthcare.substack.com">Essays</a>
+    <button class="btn b-ink" type="button" data-invite>Request a seat</button>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="Uncharted">
+  <img id="heroimg" src="hero.jpg" alt="Pen-and-ink illustration of guests leaning in over a long candlelit table on a Toronto rooftop at dusk, the CN Tower behind them">
+  <div class="wrap">
+    <div>
+      <h1 data-name>Uncharted</h1>
+      <p class="tag">Dinners for the people putting AI to work in Canada's clinics.</p>
+      <div class="cta"><button class="btn b-ink" type="button" data-invite>Request a seat</button><button class="next" type="button" data-invite><span class="k">Inaugural event</span><span class="t">Fixing referrals</span></button></div>
+    </div>
+    <div class="hero-foot">
+      <a class="credit" href="https://agentichealthcare.substack.com" target="_blank" rel="noopener"><img src="mark.svg" alt="" width="16" height="16">A dinner series by Agentic Healthcare <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track">
+  <span>No talks <i></i> No speakers <i></i> No pitch <i></i> Off the record <i></i> One table <i></i> One question <i></i></span>
+  <span>No talks <i></i> No speakers <i></i> No pitch <i></i> Off the record <i></i> One table <i></i> One question <i></i></span>
+</div></div>
+
+<section class="wrap sec rv">
+  <div class="split">
+    <div><p class="kick">The idea</p><h2>Most rooms in healthcare are built around a stage. This one is built around a table.</h2></div>
+    <div style="padding-top:8px">
+      <p class="lede">Clinic owners, operators and physicians rarely sit down together. It’s a difficult, sometimes lonely endeavour full of challenges that are hard to explain to outsiders.</p>
+      <p><span data-name>Uncharted</span> is a dinner series about the hardest problems facing Canadian clinics, and how AI can help solve them.</p>
+      <p style="margin:0">Long-form conversations are making a comeback: each table seats the people already working on one problem, asks them one question, and together, we do a deep dive.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>12–20</b><span class="lab">Seats</span></div>
+    <div><b>1</b><span class="lab">Table</span></div>
+    <div><b>2</b><span class="lab">Hours</span></div>
+    <div><b>1</b><span class="lab">Question</span></div>
+    <div><b class="e">0</b><span class="lab">Slides</span></div>
+  </div>
+</section>
+
+<section class="wrap sec rv" aria-labelledby="ev">
+  <div style="text-align:center"><p class="kick">An evening</p><h2 id="ev">Two hours, one table,<br>no podiums.</h2></div>
+  <div class="menu">
+    <p class="lab" style="margin:0"><span data-name>Uncharted</span> · the evening</p>
+    <h3>Menu</h3>
+    <ol>
+      <li><div class="row"><b>Arrive</b><em></em><span>6:30 pm</span></div><p>Drinks are poured and food is on the table before your coat is off.</p></li>
+      <li><div class="row"><b>Sit down</b><em></em><span>6:45 pm</span></div><p>One round of the table: your name, your clinic, and what brought you tonight.</p></li>
+      <li><div class="row"><b>Dinner</b><em></em><span>7:00 pm</span></div><p>You’re seated by the problem you want to work on. The host makes introductions, and we have a meal.</p></li>
+      <li><div class="row"><b>One question</b><em></em><span>7:45 pm</span></div><p>The evening’s question goes to the whole table. Everyone answers in a freeform, uncharted dialogue.</p></li>
+      <li><div class="row"><b>After</b><em></em><span>8:30 pm</span></div><p>We segue into an optional, informal dialogue amongst peers. <a href="#reader">A printed Reader to take home.</a></p></li>
+    </ol>
+    <p class="fine">No speeches will be served.</p>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="rl"><div class="wrap rv">
+  <p class="kick">House rules</p><h2 id="rl">Four rules for the table.</h2>
+  <div class="rules">
+    <div><b>01</b><h3>No pitches.</h3><p>No slides, no demos, no speakers.</p></div>
+    <div><b>02</b><h3>Off the record.</h3><p>No one’s taking notes. Chatham House rules.</p></div>
+    <div><b>03</b><h3>Say what's broken.</h3><p>The unfinished parts are usually the interesting ones.</p></div>
+    <div><b>04</b><h3>Make one introduction.</h3><p>Before dessert, connect two people who should know each other.</p></div>
+  </div>
+</div></section>
+
+<section class="wrap sec" id="season" aria-labelledby="sn">
+  <div class="split rv" style="align-items:flex-end">
+    <div><p class="kick">The season</p><h2 id="sn">Every dinner asks one question about the next 12 months.</h2></div>
+    <p class="aside">Each table is chosen for its question. Request a seat for the one that's yours, or join the waitlist for the rest.</p>
+  </div>
+  <ol class="season" id="list"></ol>
+</section>
+
+<section class="wrap sec rv" aria-labelledby="at">
+  <div class="split" style="align-items:center">
+    <div>
+      <p class="kick">At the table</p>
+      <h2 id="at">Most seats go to people who run clinics.</h2>
+      <ul class="roles">
+        <li>Clinic owners and medical directors</li>
+        <li>Operations leads and practice managers</li>
+        <li>Physicians and NPs changing how care gets delivered</li>
+        <li>Health-system and policy people</li>
+      </ul>
+      <p class="lab" style="margin:0">Guests are named online only if they say yes afterward.</p>
+    </div>
+    <div class="reader" id="reader">
+      <div class="book" id="book" aria-hidden="true"><div class="sh"></div><div class="b3" id="b3"><div class="k"></div><div class="s"><img src="mark.svg" alt=""><span>Force Multipliers</span><i>No. 01</i></div><div class="e"></div><div class="tp"></div><div class="bt"></div><div class="f"></div></div></div>
+      <div class="txt">
+        <p class="lab" style="margin:0">Every guest leaves with a book</p>
+        <h3>Reader No. 01: Force Multipliers</h3>
+        <p>Essays from Agentic Healthcare on the problem, the tools and the policy, plus the first conversation from The Front Desk, our interview series with clinicians who build. Forty pages in two inks. One numbered copy per seat.</p>
+        <p class="hint" style="margin:0"><span class="hint-hover">Hover to tilt it. </span>Drag to turn it over.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join" aria-labelledby="jn">
+  <div class="ring" style="width:720px;height:720px;right:-250px;top:-180px"></div>
+  <div class="ring" style="width:480px;height:480px;right:-130px;top:-60px;border-style:dashed"></div>
+  <img class="x" src="multiplier.png" alt="">
+  <div class="wrap">
+    <p class="kick">The next table</p>
+    <h2 id="jn">Pull up<br>a chair.</h2>
+    <p>If you run a clinic in Canada, or you're changing how one works, tell us about yourself and the problem you'd bring to the table. We read every request.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px">
+      <button class="btn b-ink" type="button" data-invite>Request a seat</button>
+      <a class="btn b-line" href="https://www.linkedin.com/in/peter-phua-87a710318/">Co-host a dinner</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap host rv" aria-label="Hosted by">
+  <div><p class="kick">Hosted by</p><h2>Agentic Healthcare</h2></div>
+  <div>
+    <p style="margin:0">A publication about putting AI agents to work in Canadian healthcare: essays, The Front Desk interviews with the clinicians building these tools, a printed Reader, and these dinners.</p>
+  </div>
+</section>
+<dialog class="invite" id="invite" aria-labelledby="inv-t">
+  <div class="in" tabindex="-1" autofocus>
+    <button class="x" type="button" aria-label="Close" data-close>&times;</button>
+    <p class="lab" style="margin:0"><span data-name>Uncharted</span> No. 01 · Inaugural event</p>
+    <h3 id="inv-t">Fixing the referral</h3>
+    <p class="q">What does a 10x better system for referral management look like?</p>
+    <dl>
+      <dt>Date</dt><dd>TBD</dd>
+      <dt>City</dt><dd>TBD</dd>
+      <dt>Venue</dt><dd>TBD, shared with confirmed guests</dd>
+      <dt>Format</dt><dd>16 seats, one table, two hours. No podiums.</dd>
+      <dt>For</dt><dd>Specialty, imaging and primary care clinics</dd>
+    </dl>
+    <a class="btn b-ember" id="luma" href="#" target="_blank" rel="noopener">RSVP on Luma</a>
+    <p class="fine" id="lumanote">The Luma page goes live with the date. Request now and we’ll send it to you first.</p>
+  </div>
+</dialog>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="flex:1 1 380px">
+      <h2>New dinners go to subscribers first.</h2>
+      <p class="sub">Essays on AI agents in Canadian healthcare, by email. Free.</p>
+      <a class="btn b-ember" href="https://agentichealthcare.substack.com/subscribe">Subscribe on Substack</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#season">Dinners</a>
+      <a href="https://agentichealthcare.substack.com/p/the-front-desk-dr-kyle-fortinsky">The Front Desk</a>
+      <a href="https://agentichealthcare.substack.com">Essays</a>
+      <a href="https://x.com/PeterPhuaAI">X</a>
+      <a href="https://www.linkedin.com/in/peter-phua-87a710318/">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap base"><p class="lab" style="margin:0"><span data-name>Uncharted</span> · A dinner series by Agentic Healthcare · agentic-healthcare.ca</p></div>
+</footer>
+
+<script>
+{
+  // One place to rename the series and wire the Luma link.
+  const NAME = 'Uncharted';
+  const LUMA_URL = '';
+
+  const dinners = [
+    ['Fixing the referral', 'What does a 10x better system for referral management look like?', 'For specialty, imaging and primary care clinics', '', '', true],
+    ['Loading', 'Details TBD', 'For clinic owners, operators, and physicians'],
+    ['Loading', 'Details TBD', 'For clinic owners, operators, and physicians'],
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('list').innerHTML = dinners.map(([t, q, who, city, date, open], i) => `
+    <li class="rv${open ? '' : ' tbd'}"><span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <div class="what"><h3>${esc(t)}</h3><p class="q">${esc(q)}</p><p class="lab" style="margin:8px 0 0">${esc(who)}</p></div>
+      <div class="when"><b>${esc(city || 'City TBD')}</b>${esc(date || 'Date TBD')}</div>
+      ${open ? '<button class="btn b-ember" type="button" data-invite>Request a seat</button>' : '<a class="btn b-line" href="https://agentichealthcare.substack.com/subscribe" target="_blank" rel="noopener">Join the waitlist</a>'}</li>`).join('');
+
+  document.querySelectorAll('[data-name]').forEach(el => { el.textContent = NAME; });
+  document.title = NAME + ' dinners';
+
+  const invite = document.getElementById('invite'), luma = document.getElementById('luma'), lumanote = document.getElementById('lumanote');
+  if (LUMA_URL) { luma.href = LUMA_URL; lumanote.textContent = 'Seats are confirmed by the host after you request one.'; }
+  else { luma.setAttribute('aria-disabled', 'true'); luma.textContent = 'RSVP on Luma · link coming soon'; luma.addEventListener('click', e => e.preventDefault()); }
+  const openInvite = () => { if (invite.showModal) invite.showModal(); else invite.setAttribute('open', ''); };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-invite]')) { e.preventDefault(); openInvite(); }
+    else if (e.target.closest('[data-close]') || e.target === invite) invite.close();
+  });
+
+  const nav = document.getElementById('nav'), hero = document.getElementById('heroimg');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('solid', y > innerHeight * 0.72);
+    if (!still && y < innerHeight * 1.2) hero.style.transform = `translateY(${y * 0.22}px) scale(1.04)`;
+  };
+  addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); reveal.unobserve(en.target); }
+  }), {rootMargin: '0px 0px -8% 0px'}) : null;
+  document.querySelectorAll('.rv').forEach(el => reveal ? reveal.observe(el) : el.classList.add('in'));
+
+  const book = document.getElementById('book'), b3 = document.getElementById('b3');
+  if (!still) {
+    const TILT = 4, FRONT = 32, BACK = 148;   // resting angles: spine showing on each side
+    let rest = FRONT, rotY = FRONT, rotX = TILT, drag = null;
+    const set = () => { b3.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`; };
+    const settle = () => {                       // snap to whichever cover faces the reader
+      const n = ((rotY % 360) + 360) % 360;
+      const target = (n > 90 && n < 270) ? BACK : (n >= 270 ? 360 + FRONT : FRONT);
+      rest = rotY - n + target; rotY = rest; rotX = TILT; set();
+    };
+    book.addEventListener('pointerdown', e => {
+      drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX };
+      book.classList.add('drag');
+      try { book.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    book.addEventListener('pointermove', e => {
+      if (drag) {
+        rotY = drag.ry + (e.clientX - drag.x) * 0.7;
+        rotX = Math.max(-25, Math.min(25, drag.rx - (e.clientY - drag.y) * 0.25));
+        set();
+      } else if (e.pointerType === 'mouse') {
+        const r = book.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+        book.classList.add('hov');
+        rotY = rest + dx * 44; rotX = TILT - dy * 16; set();
+      }
+    });
+    const end = () => { if (!drag) return; drag = null; book.classList.remove('drag'); settle(); };
+    book.addEventListener('pointerup', end);
+    book.addEventListener('pointercancel', end);
+    book.addEventListener('pointerleave', () => {
+      book.classList.remove('hov');
+      if (!drag) { rotY = rest; rotX = TILT; set(); }
+    });
+  }
+}
+</script>
+</body>
+</html>

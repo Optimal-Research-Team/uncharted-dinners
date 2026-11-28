@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs>
+  <radialGradient id="ah-arms" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="500" fx="0" fy="0">
+    <stop offset=".36" stop-color="#FFB585"/>
+    <stop offset=".58" stop-color="#FF7A33"/>
+    <stop offset=".8" stop-color="#FF4F00"/>
+    <stop offset="1" stop-color="#D63E00"/>
+  </radialGradient>
+  <radialGradient id="ah-core" cx=".42" cy=".38" r=".62">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".6" stop-color="#FFF2D9"/>
+    <stop offset="1" stop-color="#FFC79A"/>
+  </radialGradient>
+  <radialGradient id="ah-halo" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#FF4F00" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#FF4F00" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="64" height="64" rx="14" fill="#140B07"/>
+<g transform="translate(32 32) scale(0.04)">
+  <path d="M160 -120H380A120 120 0 0 1 380 120H160A200 200 0 0 0 160 -120Z" transform="rotate(0)" fill="url(#ah-arms)"/>
+  <path d="M160 -120H380A120 120 0 0 1 380 120H160A200 200 0 0 0 160 -120Z" transform="rotate(90)" fill="url(#ah-arms)"/>
+  <path d="M160 -120H380A120 120 0 0 1 380 120H160A200 200 0 0 0 160 -120Z" transform="rotate(180)" fill="url(#ah-arms)"/>
+  <path d="M160 -120H380A120 120 0 0 1 380 120H160A200 200 0 0 0 160 -120Z" transform="rotate(270)" fill="url(#ah-arms)"/>
+  <circle r="125" fill="url(#ah-core)"/>
+</g>
+</svg>
