@@ -290,6 +290,29 @@ footer nav a{font-size:19px}
   footer h2{font-size:36px}
 }
 
+/* the room */
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"copy hero" "strip hero";gap:40px clamp(40px,6vw,88px);align-items:start}
+.room-copy{grid-area:copy;padding-top:8px}
+.room-copy p:not(.kick){max-width:30em;margin:0 0 18px;font-size:20px;line-height:1.6}
+.room-copy .addr{margin-top:26px;padding-top:18px;border-top:1px solid var(--ink);font-size:17px;color:var(--muted)}
+.room-copy .addr b{display:block;font:400 28px/1.15 var(--serif);color:var(--ink);font-weight:400;margin-bottom:2px}
+.room figure{margin:0}
+.room figcaption{margin-top:12px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.room-hero{grid-area:hero;position:relative}
+.room-hero .ph{position:relative;border:1.5px solid var(--char);box-shadow:10px 10px 0 var(--ember);overflow:hidden;background:var(--char)}
+.room-hero img{width:100%;height:auto;aspect-ratio:945/1180;object-fit:cover;object-position:50% 0}
+.stamp{position:absolute;left:18px;bottom:18px;padding:12px 18px 13px;background:var(--bone);color:var(--char);border:1.5px solid var(--char)}
+.stamp b{display:block;font:400 40px/.92 var(--serif);letter-spacing:-.02em;font-weight:400;text-shadow:.04em .035em 0 var(--ember)}
+.stamp span{display:block;margin-top:6px;font-size:13.5px;font-weight:500;color:#3B302A}
+.room-strip{grid-area:strip;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-self:end}
+.room-strip img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1.5px solid var(--char)}
+@media (max-width:860px){.room{grid-template-columns:1fr;grid-template-areas:"copy" "hero" "strip";gap:36px}.room-hero{margin-right:10px}.room-copy p:not(.kick){font-size:18.5px}.stamp b{font-size:34px}}
+/* sponsor credit: one line, monochrome */
+.ih{display:inline-block;height:.78em;width:7.8em;background:currentColor;-webkit-mask:url(inference-health.svg) left center/contain no-repeat;mask:url(inference-health.svg) left center/contain no-repeat;vertical-align:-.04em}
+.spon{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted)}
+.spon .ih{color:var(--ink);opacity:.82}
+.invite dd .ih{height:.74em;color:var(--char)}
+
 /* motion */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -352,13 +375,36 @@ footer nav a{font-size:19px}
     <p class="lab" style="margin:0"><span data-name>Uncharted</span> · the evening</p>
     <h3>Menu</h3>
     <ol>
-      <li><div class="row"><b>Arrive</b><em></em><span>6:30 pm</span></div><p>Drinks are poured and food is on the table before your coat is off.</p></li>
-      <li><div class="row"><b>Sit down</b><em></em><span>6:45 pm</span></div><p>One round of the table: your name, your clinic, and what brought you tonight.</p></li>
-      <li><div class="row"><b>Dinner</b><em></em><span>7:00 pm</span></div><p>You’re seated by the problem you want to work on. The host makes introductions, and we have a meal.</p></li>
-      <li><div class="row"><b>One question</b><em></em><span>7:45 pm</span></div><p>The evening’s question goes to the whole table. Everyone answers in a freeform, uncharted dialogue.</p></li>
-      <li><div class="row"><b>After</b><em></em><span>8:30 pm</span></div><p>We segue into an optional, informal dialogue amongst peers. <a href="#reader">A printed Reader to take home.</a></p></li>
+      <li><div class="row"><b>Arrive</b><em></em><span>7:00 pm</span></div><p>Drinks are poured and food is on the table before your coat is off.</p></li>
+      <li><div class="row"><b>Sit down</b><em></em><span>7:20 pm</span></div><p>One round of the table: your name, your clinic, and what brought you tonight.</p></li>
+      <li><div class="row"><b>Dinner</b><em></em><span>7:30 pm</span></div><p>You’re seated by the problem you want to work on. The host makes introductions, and we have a meal.</p></li>
+      <li><div class="row"><b>One question</b><em></em><span>8:15 pm</span></div><p>The evening’s question goes to the whole table. Everyone answers in a freeform, uncharted dialogue.</p></li>
+      <li><div class="row"><b>After</b><em></em><span>9:00 pm</span></div><p>We segue into an optional, informal dialogue amongst peers. <a href="#reader">A printed Reader to take home.</a></p></li>
     </ol>
     <p class="fine">No speeches will be served.</p>
+  </div>
+</section>
+
+<section class="wrap sec rv" id="room" aria-labelledby="rm">
+  <div class="room">
+    <div class="room-copy">
+      <p class="kick">The room</p>
+      <h2 id="rm">No. 01 is at Black&nbsp;+&nbsp;Blue.</h2>
+      <p style="margin-top:28px">One long table in a private dining room, away from the main floor of the steakhouse on King Street West.</p>
+      <p>Sixteen chairs, one question, and nobody at the next table.</p>
+      <p class="addr"><b>130 King Street West</b>Financial District, a short walk from St Andrew and King stations.</p>
+    </div>
+    <figure class="room-hero">
+      <div class="ph">
+        <img src="room-gold.jpg" width="945" height="1276" loading="lazy" decoding="async" alt="A long dark-wood table set for dinner under three glowing pendant lights in a private dining room with a gold-leaf ceiling and red chairs">
+        <div class="stamp" aria-hidden="true"><b>Uncharted</b><span>No. 01 · Thursday, Feb 4</span></div>
+      </div>
+      <figcaption>Private dining at Black&nbsp;+&nbsp;Blue. Photos: Black&nbsp;+&nbsp;Blue.</figcaption>
+    </figure>
+    <div class="room-strip">
+      <figure><img src="room-main.jpg" width="1400" height="934" loading="lazy" decoding="async" alt="The main dining room at Black + Blue, with a sculpted bull mural behind the tables"><figcaption>The main dining room</figcaption></figure>
+      <figure><img src="room-street.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The gold Black + Blue sign outside 130 King Street West"><figcaption>On King Street West</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -433,11 +479,12 @@ footer nav a{font-size:19px}
     <h3 id="inv-t">Fixing the referral</h3>
     <p class="q">What does a 10x better system for referral management look like?</p>
     <dl>
-      <dt>Date</dt><dd>Thursday, February 4, 2027 · 6:30–8:30 pm</dd>
+      <dt>Date</dt><dd>Thursday, February 4, 2027 · 7:00–9:30 pm</dd>
       <dt>City</dt><dd>Toronto</dd>
-      <dt>Venue</dt><dd>TBD, shared with confirmed guests</dd>
-      <dt>Format</dt><dd>16 seats, one table, two hours. No podiums.</dd>
+      <dt>Venue</dt><dd>Black + Blue, 130 King Street West. Private dining room.</dd>
+      <dt>Format</dt><dd>16 seats, one table. No podiums.</dd>
       <dt>For</dt><dd>Specialty, imaging and primary care clinics</dd>
+      <dt>Sponsor</dt><dd><i class="ih" role="img" aria-label="Inference Health"></i></dd>
     </dl>
     <a class="btn b-ember" id="luma" href="#" target="_blank" rel="noopener">RSVP on Luma</a>
     <p class="fine" id="lumanote">The Luma page goes live with the date. Request now and we’ll send it to you first.</p>
@@ -470,15 +517,15 @@ footer nav a{font-size:19px}
   const LUMA_URL = 'https://luma.com/sutoglpm';
 
   const dinners = [
-    ['Fixing the referral', 'What does a 10x better system for referral management look like?', 'For specialty, imaging and primary care clinics', 'Toronto', 'Thu, Feb 4, 2027', true],
+    ['Fixing the referral', 'What does a 10x better system for referral management look like?', 'For specialty, imaging and primary care clinics', 'Toronto', 'Thu, Feb 4, 2027', true, 'Inference Health'],
     ['Loading', 'Details TBD', 'For clinic owners, operators, and physicians'],
     ['Loading', 'Details TBD', 'For clinic owners, operators, and physicians'],
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('list').innerHTML = dinners.map(([t, q, who, city, date, open], i) => `
+  document.getElementById('list').innerHTML = dinners.map(([t, q, who, city, date, open, sponsor], i) => `
     <li class="rv${open ? '' : ' tbd'}"><span class="num">${String(i + 1).padStart(2, '0')}</span>
       <div class="what"><h3>${esc(t)}</h3><p class="q">${esc(q)}</p><p class="lab" style="margin:8px 0 0">${esc(who)}</p></div>
-      <div class="when"><b>${esc(city || 'City TBD')}</b>${esc(date || 'Date TBD')}</div>
+      <div class="when"><b>${esc(city || 'City TBD')}</b>${esc(date || 'Date TBD')}${sponsor ? `<span class="spon">Sponsored by <i class="ih" role="img" aria-label="${esc(sponsor)}"></i></span>` : ''}</div>
       ${open ? '<button class="btn b-ember" type="button" data-invite>Request a seat</button>' : '<a class="btn b-line" href="https://www.agentic-healthcare.ca/subscribe" target="_blank" rel="noopener">Join the waitlist</a>'}</li>`).join('');
 
   document.querySelectorAll('[data-name]').forEach(el => { el.textContent = NAME; });
