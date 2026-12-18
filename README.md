@@ -8,7 +8,12 @@ No build step. Plain HTML, CSS and a little vanilla JS. Fonts load from Google F
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole page: markup, styles, script |
+| `index.html` | The home page: markup, styles, script |
+| `no-01/index.html` | The page for Uncharted No. 01, "Fixing the referral" (uncharteddinners.ca/no-01/): the question, the evening, the room, who's at the table, house rules, details. Self-contained; its images load from the site root (`../`) |
+| `og-no01.jpg` | 1200×630 share card for the No. 01 page |
+| `luma-cover-no01.jpg` | 1:1 cover on the Luma event (Gold Room + Uncharted wordmark) |
+| `room-gold.jpg`, `room-main.jpg`, `room-street.jpg` | Black + Blue's own photos (event package, Glowbal gallery, their site); credited on both pages |
+| `inference-health.svg` | Sponsor logo, drawn only as a CSS mask so it takes the text colour |
 | `hero.jpg` | Hero illustration: Toronto rooftop dinner, CN Tower, pen-and-ink + orange halftone (matches the Front Desk portrait style) |
 | `og.jpg` | 1200×630 share card for iMessage, Slack, LinkedIn, X |
 | `cover.jpg`, `back.jpg` | Front and back covers of *Force Multipliers* (Reader No. 01), used by the 3D book |
@@ -50,11 +55,13 @@ Drag this folder into a new project ("Upload assets" / "Deploy manually"), add `
 - [x] Date and city for "Fixing the referral": Thursday, February 4, 2027, 7:00–9:30 pm, Toronto (set Dec 18, 2026)
 - [x] Venue: Black + Blue, 130 King St W, private dining room (named Dec 18, 2026; booking requested by phone, not yet confirmed). Photos in `room-*.jpg` are Black + Blue's own (event package + Glowbal gallery).
 - [x] Sponsor: Inference Health, one line only (popup "Sponsor" row + the No. 01 row in the season list). Logo is `inference-health.svg`, drawn as a CSS mask in the text colour.
-- [ ] Seat count: the stats row says **12–20**, the invite popup says **16**. Pick one.
+- [x] Seat count: 16 everywhere (stats row, popup, No. 01 page, Luma)
+- [x] Dedicated No. 01 page at `/no-01/`, linked from the nav, hero, season list, room section and popup; Event schema (JSON-LD) for search
 - [ ] "Co-host a dinner" button links to Peter's LinkedIn; swap for a hello@ address if one is set up
-- [ ] If Inference Health covers the dinner, say so on the Luma page or RSVP form ("Hosted with support from Inference Health")
+- [x] Sponsor line on Luma: last line of the description ("Sponsored by Inference Health"); "no charge to attend" stated on Luma and the No. 01 page
+- [ ] If the Black + Blue booking falls through, change the venue on the home page, `no-01/`, the share cards and Luma
 - [ ] Optional: privacy-friendly analytics (Plausible, Fathom or Cloudflare Web Analytics)
 
 ## Design notes
 
-Riso Ember brand: Bone `#FAF7F3`, Ember `#FF4F00`, Char `#140B07`, Ember Deep `#A83200` for text. Instrument Serif for titles, Inter for reading, JetBrains Mono for labels. The page supports light and dark mode, respects `prefers-reduced-motion`, and the 3D book can be hovered (desktop) or dragged (any device).
+Riso Ember brand: Bone `#FAF7F3`, Ember `#FF4F00`, Char `#140B07`, Ember Deep `#A83200` for text. Instrument Serif for titles, Inter for everything else. Labels are sentence-case Inter (no tracked mono caps, no kicker labels above headings, since Dec 18, 2026). The page supports light and dark mode, respects `prefers-reduced-motion`, and the 3D book can be hovered (desktop) or dragged (any device).
