@@ -46,8 +46,9 @@ Drag this folder into a new project ("Upload assets" / "Deploy manually"), add `
 
 ## Open items before launch
 
-- [x] Luma event created (https://luma.com/sutoglpm, private, approval required; placeholder date Jan 21, 2027) and `LUMA_URL` set. `luma-cover.jpg` is its 1:1 cover
-- [ ] Date, city and venue for "Fixing the referral" in the dinner list and the invite popup
+- [x] Luma event created (https://luma.com/sutoglpm, private, approval required) and `LUMA_URL` set. `luma-cover.jpg` is its 1:1 cover
+- [x] Date and city for "Fixing the referral": Thursday, February 4, 2027, 6:30–8:30 pm, Toronto (set Dec 18, 2026)
+- [ ] Venue: still TBD (the popup says it's shared with confirmed guests)
 - [ ] Seat count: the stats row says **12–20**, the invite popup says **16**. Pick one.
 - [ ] "Co-host a dinner" button links to Peter's LinkedIn; swap for a hello@ address if one is set up
 - [ ] If Inference Health covers the dinner, say so on the Luma page or RSVP form ("Hosted with support from Inference Health")
