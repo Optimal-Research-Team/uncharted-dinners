@@ -94,7 +94,7 @@ a.credit span{font-family:var(--sans);font-weight:600;color:var(--ember)}
 .invite[open]{animation:inv .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes inv{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
 .invite .in{position:relative;padding:30px 30px 28px;outline:none}
-.invite .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font:400 26px/1 var(--sans);color:var(--char);cursor:pointer}
+.invite .x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--char);cursor:pointer}
 .invite .x:hover{background:var(--apricot,#FFE4D4)}
 .invite h3{font:400 44px/1 var(--serif);margin:10px 0 10px}
 .invite .q{margin:0 0 20px;font-size:17px;line-height:1.5;color:#3B302A}
@@ -119,10 +119,10 @@ button.btn{cursor:pointer}
 .split{display:flex;flex-wrap:wrap;gap:40px 72px}
 .split>*{flex:1 1 380px}
 .split p{margin:0 0 18px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:64px;border-top:1px solid var(--ink)}
-.stats div{padding:24px 0;border-bottom:1px solid var(--line)}
-.stats b{display:block;font:400 clamp(46px,5vw,64px)/1 var(--serif);color:var(--ink);font-weight:400}
-.stats b.e{color:var(--ember)}
+.ledger{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 32px;margin:80px 0 0;padding:28px 0 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.ledger li{display:flex;align-items:baseline;gap:10px;font:500 18px/1 var(--sans);color:var(--muted);white-space:nowrap}
+.ledger b{font:400 clamp(50px,4.6vw,66px)/.8 var(--serif);color:var(--ink);font-variant-numeric:lining-nums}
+.ledger .e b{color:var(--ember)}
 
 /* menu */
 .menu{max-width:640px;margin:48px auto 0;background:var(--cream);color:var(--ink);padding:clamp(28px,5vw,56px);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-10px;text-align:center}
@@ -216,7 +216,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:space-bet
 footer h2{font-size:36px;margin-bottom:8px}
 footer nav{display:flex;flex-direction:column;gap:8px}
 footer nav a{color:var(--body);text-decoration:none}footer nav a:hover{color:var(--ink)}
-.base{border-top:1px solid var(--line)}
+.base{position:relative}
+.base::before{content:"";position:absolute;top:0;left:max(5vw,20px);right:max(5vw,20px);border-top:1px solid var(--line)}
 footer .wrap.base{padding-top:20px;padding-bottom:40px}
 
 /* ---- readability pass: larger body type, stronger contrast, calmer rhythm ---- */
@@ -228,10 +229,6 @@ h2{font-size:clamp(44px,5.4vw,74px);line-height:1}
 /* idea */
 .split p:not(.lab):not(.aside):not(.hint):not(.lede){max-width:34em;margin:0 0 22px;font-size:20px;line-height:1.6;color:var(--body)}
 .split p.lede{font:400 clamp(26px,2.4vw,32px)/1.28 var(--serif);color:var(--ink);margin-bottom:26px}
-.stats{margin-top:80px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.stats div{padding:28px 0 26px}
-.stats div{padding-right:20px}
-.stats b{font-size:clamp(50px,4.6vw,66px);margin-bottom:8px;white-space:nowrap}
 /* evening menu */
 .menu{max-width:740px;margin-top:56px}
 .menu h3{font-size:60px}
@@ -258,8 +255,7 @@ h2{font-size:clamp(44px,5.4vw,74px);line-height:1}
 .season .when b{font-size:16px}
 .season li.tbd .num,.season li.tbd h3{color:var(--muted)}
 .season li.tbd .q{color:var(--muted)}
-.season li.tbd h3::after{content:"...";display:inline-block;overflow:hidden;width:0;vertical-align:bottom;animation:dots 1.8s steps(4) infinite}
-@keyframes dots{to{width:1.2em}}
+.season .soon{color:var(--muted)}
 /* at the table + reader */
 .roles{margin:34px 0 28px}
 .roles li{padding:17px 0;font-size:20px}
@@ -278,7 +274,7 @@ footer nav a{font-size:19px}
 @media (max-width:760px){
   body{font-size:17.5px}
   .split p:not(.lab):not(.aside):not(.hint):not(.lede){font-size:18.5px}
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .ledger{justify-content:flex-start;gap:18px 28px;margin-top:56px;padding:24px 0 22px}.ledger li{font-size:16.5px;gap:8px}.ledger b{font-size:46px}
   .split p.lede{font-size:25px}
   .menu .row b{font-size:26px}.menu li p{font-size:17px}.menu h3{font-size:50px}
   .rules h3{font-size:31px}.rules p{font-size:17.5px}
@@ -309,6 +305,7 @@ footer nav a{font-size:19px}
 .stamp span{display:block;margin-top:6px;font-size:13.5px;font-weight:500;color:#3B302A}
 .room-strip{grid-area:strip;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-self:end}
 .room-strip img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1.5px solid var(--char)}
+@media (min-width:861px){.room-hero{align-self:stretch;display:flex;flex-direction:column}.room-hero .ph{flex:1 1 auto;min-height:540px}.room-hero img{position:absolute;inset:0;height:100%;aspect-ratio:auto}}
 @media (max-width:860px){.room{grid-template-columns:1fr;grid-template-areas:"copy" "hero" "strip";gap:36px}.room-hero{margin-right:10px}.room-copy p{font-size:18.5px}.stamp b{font-size:34px}}
 /* sponsor credit: one line, monochrome */
 .ih{display:inline-block;height:.78em;width:7.8em;background:currentColor;-webkit-mask:url(inference-health.svg) left center/contain no-repeat;mask:url(inference-health.svg) left center/contain no-repeat;vertical-align:-.04em}
@@ -317,9 +314,7 @@ footer nav a{font-size:19px}
 .invite dd .ih{height:.74em;color:var(--char)}
 
 /* motion */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -355,7 +350,7 @@ footer nav a{font-size:19px}
   <span>No talks <i></i> No speakers <i></i> No pitch <i></i> Off the record <i></i> One table <i></i> One question <i></i></span>
 </div></div>
 
-<section class="wrap sec rv">
+<section class="wrap sec">
   <div class="split">
     <div><h2>Most rooms in healthcare are built around a stage. This one is built around a table.</h2></div>
     <div style="padding-top:8px">
@@ -364,16 +359,16 @@ footer nav a{font-size:19px}
       <p style="margin:0">Long-form conversations are making a comeback: each table seats the people already working on one problem, asks them one question, and together, we do a deep dive.</p>
     </div>
   </div>
-  <div class="stats">
-    <div><b>16</b><span class="lab">Seats</span></div>
-    <div><b>1</b><span class="lab">Table</span></div>
-    <div><b>2</b><span class="lab">Hours</span></div>
-    <div><b>1</b><span class="lab">Question</span></div>
-    <div><b class="e">0</b><span class="lab">Slides</span></div>
-  </div>
+  <ul class="ledger" aria-label="The format">
+    <li><b>16</b>seats</li>
+    <li><b>1</b>table</li>
+    <li><b>2</b>hours</li>
+    <li><b>1</b>question</li>
+    <li class="e"><b>0</b>slides</li>
+  </ul>
 </section>
 
-<section class="wrap sec rv" aria-labelledby="ev">
+<section class="wrap sec" aria-labelledby="ev">
   <div style="text-align:center"><h2 id="ev">Two hours, one table,<br>no podiums.</h2></div>
   <div class="menu">
     <p class="lab" style="margin:0"><span data-name>Uncharted</span> · the evening</p>
@@ -389,7 +384,7 @@ footer nav a{font-size:19px}
   </div>
 </section>
 
-<section class="wrap sec rv" id="room" aria-labelledby="rm">
+<section class="wrap sec" id="room" aria-labelledby="rm">
   <div class="room">
     <div class="room-copy">
       <h2 id="rm">No. 01 is at Black&nbsp;+&nbsp;Blue.</h2>
@@ -403,16 +398,16 @@ footer nav a{font-size:19px}
         <img src="room-gold.jpg" width="945" height="1276" loading="lazy" decoding="async" alt="A long dark-wood table set for dinner under three glowing pendant lights in a private dining room with a gold-leaf ceiling and red chairs">
         <div class="stamp" aria-hidden="true"><b>Uncharted</b><span>No. 01 · Thursday, Feb 4</span></div>
       </div>
-      <figcaption>Private dining at Black&nbsp;+&nbsp;Blue. Photos: Black&nbsp;+&nbsp;Blue.</figcaption>
+      <figcaption>The private dining room · Photos: Black&nbsp;+&nbsp;Blue</figcaption>
     </figure>
     <div class="room-strip">
       <figure><img src="room-main.jpg" width="1400" height="934" loading="lazy" decoding="async" alt="The main dining room at Black + Blue, with a sculpted bull mural behind the tables"><figcaption>The main dining room</figcaption></figure>
-      <figure><img src="room-street.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The gold Black + Blue sign outside 130 King Street West"><figcaption>On King Street West</figcaption></figure>
+      <figure><img src="room-street.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="The gold Black + Blue sign outside 130 King Street West"><figcaption>The sign on King Street West</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="dark" aria-labelledby="rl"><div class="wrap rv">
+<section class="dark" aria-labelledby="rl"><div class="wrap">
   <h2 id="rl">Four rules for the table.</h2>
   <div class="rules">
     <div><b>01</b><h3>No pitches.</h3><p>No slides, no demos, no speakers.</p></div>
@@ -423,14 +418,14 @@ footer nav a{font-size:19px}
 </div></section>
 
 <section class="wrap sec" id="season" aria-labelledby="sn">
-  <div class="split rv" style="align-items:flex-end">
+  <div class="split" style="align-items:flex-end">
     <div><h2 id="sn">Every dinner asks one question about the next 12 months.</h2></div>
     <p class="aside">Each table is chosen for its question. Request a seat for the one that's yours, or join the waitlist for the rest.</p>
   </div>
   <ol class="season" id="list"></ol>
 </section>
 
-<section class="wrap sec rv" aria-labelledby="at">
+<section class="wrap sec" aria-labelledby="at">
   <div class="split" style="align-items:center">
     <div>
       <h2 id="at">Most seats go to people who run clinics.</h2>
@@ -468,7 +463,7 @@ footer nav a{font-size:19px}
   </div>
 </section>
 
-<section class="wrap host rv" aria-label="Hosted by">
+<section class="wrap host" aria-label="Hosted by">
   <div><h2>Hosted by Agentic Healthcare</h2></div>
   <div>
     <p style="margin:0">A publication about putting AI agents to work in Canadian healthcare: essays, The Front Desk interviews with the clinicians building these tools, a printed Reader, and these dinners.</p>
@@ -476,7 +471,7 @@ footer nav a{font-size:19px}
 </section>
 <dialog class="invite" id="invite" aria-labelledby="inv-t">
   <div class="in" tabindex="-1" autofocus>
-    <button class="x" type="button" aria-label="Close" data-close>&times;</button>
+    <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <p class="lab" style="margin:0"><span data-name>Uncharted</span> No. 01 · Inaugural event</p>
     <h3 id="inv-t">Fixing the referral</h3>
     <p class="q">What does a 10x better system for referral management look like?</p>
@@ -488,7 +483,7 @@ footer nav a{font-size:19px}
       <dt>For</dt><dd>Specialty, imaging and primary care clinics</dd>
       <dt>Sponsor</dt><dd><i class="ih" role="img" aria-label="Inference Health"></i></dd>
     </dl>
-    <a class="btn b-ember" id="luma" href="#" target="_blank" rel="noopener">RSVP on Luma</a>
+    <a class="btn b-ember" id="luma" href="#" target="_blank" rel="noopener">Request a seat on Luma</a>
     <p class="more"><a href="no-01/">See the evening, the room and the details</a></p>
     <p class="fine" id="lumanote">The Luma page goes live with the date. Request now and we’ll send it to you first.</p>
   </div>
@@ -521,22 +516,22 @@ footer nav a{font-size:19px}
 
   const dinners = [
     ['Fixing the referral', 'What does a 10x better system for referral management look like?', 'For specialty, imaging and primary care clinics', 'Toronto', 'Thu, Feb 4, 2027', true, 'Inference Health', 'no-01/'],
-    ['Loading', 'Details TBD', 'For clinic owners, operators, and physicians'],
-    ['Loading', 'Details TBD', 'For clinic owners, operators, and physicians'],
+    ['To be announced', '', 'For clinic owners, operators, and physicians'],
+    ['To be announced', '', 'For clinic owners, operators, and physicians'],
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('list').innerHTML = dinners.map(([t, q, who, city, date, open, sponsor, page], i) => `
-    <li class="rv${open ? '' : ' tbd'}"><span class="num">${String(i + 1).padStart(2, '0')}</span>
-      <div class="what"><h3>${page ? `<a href="${esc(page)}">${esc(t)}</a>` : esc(t)}</h3><p class="q">${esc(q)}</p><p class="lab" style="margin:8px 0 0">${esc(who)}</p></div>
-      <div class="when"><b>${esc(city || 'City TBD')}</b>${esc(date || 'Date TBD')}${sponsor ? `<span class="spon">Sponsored by <i class="ih" role="img" aria-label="${esc(sponsor)}"></i></span>` : ''}</div>
+    <li${open ? '' : ' class="tbd"'}><span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <div class="what"><h3>${page ? `<a href="${esc(page)}">${esc(t)}</a>` : esc(t)}</h3>${q ? `<p class="q">${esc(q)}</p>` : ''}<p class="lab" style="margin:8px 0 0">${esc(who)}</p></div>
+      <div class="when">${city ? `<b>${esc(city)}</b>${esc(date)}` : '<span class="soon">Date and city to come</span>'}${sponsor ? `<span class="spon">Sponsored by <i class="ih" role="img" aria-label="${esc(sponsor)}"></i></span>` : ''}</div>
       ${open ? '<button class="btn b-ember" type="button" data-invite>Request a seat</button>' : '<a class="btn b-line" href="https://www.agentic-healthcare.ca/subscribe" target="_blank" rel="noopener">Join the waitlist</a>'}</li>`).join('');
 
   document.querySelectorAll('[data-name]').forEach(el => { el.textContent = NAME; });
   document.title = NAME + ' dinners';
 
   const invite = document.getElementById('invite'), luma = document.getElementById('luma'), lumanote = document.getElementById('lumanote');
-  if (LUMA_URL) { luma.href = LUMA_URL; lumanote.textContent = 'Seats are confirmed by the host after you request one.'; }
-  else { luma.setAttribute('aria-disabled', 'true'); luma.textContent = 'RSVP on Luma · link coming soon'; luma.addEventListener('click', e => e.preventDefault()); }
+  if (LUMA_URL) { luma.href = LUMA_URL; lumanote.textContent = 'Seats are confirmed by the host after you request one. There’s no charge to attend.'; }
+  else { luma.setAttribute('aria-disabled', 'true'); luma.textContent = 'Luma link coming soon'; luma.addEventListener('click', e => e.preventDefault()); }
   const openInvite = () => { if (invite.showModal) invite.showModal(); else invite.setAttribute('open', ''); };
   document.addEventListener('click', e => {
     if (e.target.closest('[data-invite]')) { e.preventDefault(); openInvite(); }
@@ -552,11 +547,6 @@ footer nav a{font-size:19px}
   };
   addEventListener('scroll', onScroll, {passive: true});
   onScroll();
-
-  const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('in'); reveal.unobserve(en.target); }
-  }), {rootMargin: '0px 0px -8% 0px'}) : null;
-  document.querySelectorAll('.rv').forEach(el => reveal ? reveal.observe(el) : el.classList.add('in'));
 
   const book = document.getElementById('book'), b3 = document.getElementById('b3');
   if (!still) {
