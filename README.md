@@ -10,9 +10,9 @@ No build step. Plain HTML, CSS and a little vanilla JS. Fonts load from Google F
 |---|---|
 | `index.html` | The home page: markup, styles, script |
 | `no-01/index.html` | The page for Uncharted No. 01, "Fixing the referral" (uncharteddinners.ca/no-01/): the question, the evening, the room, who's at the table, house rules, details. Self-contained; its images load from the site root (`../`) |
-| `og-no01.jpg` | 1200×630 share card for the No. 01 page |
-| `luma-cover-no01.jpg` | 1:1 cover on the Luma event (Gold Room + Uncharted wordmark) |
-| `room-gold.jpg`, `room-main.jpg`, `room-street.jpg` | Black + Blue's own photos (event package, Glowbal gallery, their site); credited on both pages |
+| `og-no01-red-room.jpg` | 1200×630 share card for the No. 01 page |
+| `luma-cover-no01-red-room.jpg` | 1:1 cover on the Luma event (Red Room + Uncharted wordmark) |
+| `room-red.jpg`, `room-red-wide.jpg`, `room-dining.jpg`, `room-paris-wall.jpg` | Biff's Bistro's own photos (private dining gallery on biffsbistro.com); credited on both pages |
 | `inference-health.svg` | Sponsor logo, drawn only as a CSS mask so it takes the text colour |
 | `hero.jpg` | Hero illustration: Toronto rooftop dinner, CN Tower, pen-and-ink + orange halftone (matches the Front Desk portrait style) |
 | `og.jpg` | 1200×630 share card for iMessage, Slack, LinkedIn, X |
@@ -53,13 +53,13 @@ Drag this folder into a new project ("Upload assets" / "Deploy manually"), add `
 
 - [x] Luma event created (https://luma.com/sutoglpm, private, approval required) and `LUMA_URL` set. `luma-cover.jpg` is its 1:1 cover
 - [x] Date and city for "Fixing the referral": Thursday, February 4, 2027, 7:00–9:30 pm, Toronto (set Dec 18, 2026)
-- [x] Venue: Black + Blue, 130 King St W, private dining room (named Dec 18, 2026; booking requested by phone, not yet confirmed). Photos in `room-*.jpg` are Black + Blue's own (event package + Glowbal gallery).
+- [x] Venue: the Red Room at Biff's Bistro, 2 Front St E (named Dec 23, 2026; booking requested, not yet confirmed). Photos in `room-*.jpg` are Biff's own.
 - [x] Sponsor: Inference Health, one line only (popup "Sponsor" row + the No. 01 row in the season list). Logo is `inference-health.svg`, drawn as a CSS mask in the text colour.
 - [x] Seat count: 16 everywhere (stats row, popup, No. 01 page, Luma)
 - [x] Dedicated No. 01 page at `/no-01/`, linked from the nav, hero, season list, room section and popup; Event schema (JSON-LD) for search
 - [ ] "Co-host a dinner" button links to Peter's LinkedIn; swap for a hello@ address if one is set up
 - [x] Sponsor line on Luma: last line of the description ("Sponsored by Inference Health"); "no charge to attend" stated on Luma and the No. 01 page
-- [ ] If the Black + Blue booking falls through, change the venue on the home page, `no-01/`, the share cards and Luma
+- [ ] If the Biff's booking falls through, change the venue on the home page, `no-01/`, the share card and Luma. The previous venue's version is in git at c12d0c6
 - [ ] Optional: privacy-friendly analytics (Plausible, Fathom or Cloudflare Web Analytics)
 
 ## Design notes
